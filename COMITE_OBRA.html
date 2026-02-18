@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Acta de Comité de Obra</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f5f5f5;
+    }
+    h1, h2, h3 {
+      margin-bottom: 4px;
+    }
+    fieldset {
+      border: 1px solid #ccc;
+      padding: 10px 15px;
+      margin-bottom: 15px;
+      background-color: #fff;
+    }
+    legend {
+      font-weight: bold;
+      padding: 0 5px;
+    }
+    label {
+      display: inline-block;
+      margin: 4px 0;
+    }
+    input[type="text"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 5px;
+      box-sizing: border-box;
+      margin-top: 2px;
+      margin-bottom: 8px;
+    }
+    textarea {
+      min-height: 60px;
+      resize: vertical;
+    }
+    .fila-flex {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .col-50 {
+      flex: 1 1 50%;
+      min-width: 220px;
+    }
+    .col-33 {
+      flex: 1 1 33%;
+      min-width: 200px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 5px;
+      margin-bottom: 10px;
+      background-color: #fff;
+    }
+    th, td {
+      border: 1px solid #ccc;
+      padding: 4px 6px;
+      font-size: 13px;
+      vertical-align: top;
+    }
+    th {
+      background-color: #eee;
+    }
+    button {
+      padding: 6px 10px;
+      margin: 3px 2px;
+      cursor: pointer;
+    }
+    .btn-primario {
+      background-color: #007bff;
+      color: #fff;
+      border: none;
+    }
+    .btn-secundario {
+      background-color: #6c757d;
+      color: #fff;
+      border: none;
+    }
+    .btn-dictado {
+      background-color: #28a745;
+      color: #fff;
+      border: none;
+      font-size: 12px;
+    }
+    .seccion-botones {
+      text-align: right;
+      margin-top: 15px;
+    }
+    .info {
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Acta de Comité de Obra</h1>
+
+<form id="formComite">
+
+  <!-- 1. Encabezado del comité -->
+  <fieldset>
+    <legend>1. Información general del comité</legend>
+
+    <div class="fila-flex">
+      <div class="col-50">
+        <label>Nombre de la obra</label>
+        <input type="text" name="nombre_obra" required>
+      </div>
+      <div class="col-50">
+        <label>Código de la obra</label>
+        <input type="text" name="codigo_obra">
+      </div>
+    </div>
+
+    <div class="fila-flex">
+      <div class="col-33">
+        <label>N° Acta de Comité</label>
+        <input type="number" name="numero_acta" min="1" required>
+      </div>
+      <div class="col-33">
+        <label>Tipo de comité</label>
+        <select name="tipo_comite">
+          <option value="tecnico">Técnico</option>
+          <option value="administrativo">Administrativo</option>
+          <option value="sst">Seguridad y Salud (SST)</option>
+          <option value="mixto">Mixto</option>
+        </select>
+      </div>
+      <div class="col-33">
+        <label>Fecha del comité</label>
+        <input type="date" name="fecha" required>
+      </div>
+    </div>
+
+    <div class="fila-flex">
+      <div class="col-33">
+        <label>Hora inicio</label>
+        <input type="time" name="hora_inicio">
+      </div>
+      <div class="col-33">
+        <label>Hora cierre</label>
+        <input type="time" name="hora_fin">
+      </div>
+      <div class="col-33">
+        <label>Lugar</label>
+        <input type="text" name="lugar" placeholder="Obra, oficina, virtual, etc.">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 2. Información contractual -->
+  <fieldset>
+    <legend>2. Información contractual básica</legend>
+
+    <div class="fila-flex">
+      <div class="col-50">
+        <label>Número de contrato principal</label>
+        <input type="text" name="contrato_principal">
+      </div>
+      <div class="col-50">
+        <label>Objeto del contrato</label>
+        <input type="text" name="objeto_contrato">
+      </div>
+    </div>
+
+    <div class="fila-flex">
+      <div class="col-33">
+        <label>Tipo de contrato</label>
+        <input type="text" name="tipo_contrato" placeholder="Obra, consultoría, etc.">
+      </div>
+      <div class="col-33">
+        <label>Fecha inicio contrato</label>
+        <input type="date" name="fecha_inicio_contrato">
+      </div>
+      <div class="col-33">
+        <label>Fecha fin contrato</label>
+        <input type="date" name="fecha_fin_contrato">
+      </div>
+    </div>
+
+    <div class="fila-flex">
+      <div class="col-50">
+        <label>Interventor / Supervisor</label>
+        <input type="text" name="interventor">
+      </div>
+      <div class="col-50">
+        <label>Contratista (nombre o razón social)</label>
+        <input type="text" name="contratista">
+      </div>
+    </div>
+  </fieldset>
+
+  <!-- 3. Asistentes -->
+  <fieldset>
+    <legend>3. Asistentes</legend>
+
+    <table id="tablaAsistentes">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Empresa / Dependencia</th>
+          <th>Cargo</th>
+          <th>Correo</th>
+          <th>Rol</th>
+          <th>Asistió</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filas asistentes -->
+      </tbody>
+    </table>
+    <button type="button" class="btn-secundario" onclick="agregarAsistente()">+ Agregar asistente</button>
+  </fieldset>
+
+  <!-- 4. Objetivo y Orden del día -->
+  <fieldset>
+    <legend>4. Objetivo y orden del día</legend>
+
+    <label>Objetivo del comité</label>
+    <div class="fila-flex">
+      <div class="col-50">
+        <textarea id="objetivo" name="objetivo"></textarea>
+      </div>
+      <div class="col-50">
+        <button type="button" class="btn-dictado" onclick="startDictado('objetivo')">🎙 Dictar objetivo</button>
+        <p class="info">Presiona el botón y habla claramente para dictar el objetivo.</p>
+      </div>
+    </div>
+
+    <h3>Orden del día</h3>
+    <table id="tablaOrdenDia">
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Tema</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filas orden día -->
+      </tbody>
+    </table>
+    <button type="button" class="btn-secundario" onclick="agregarPuntoOrden()">+ Agregar punto</button>
+  </fieldset>
+
+  <!-- 5. Desarrollo de temas -->
+  <fieldset>
+    <legend>5. Desarrollo de los temas tratados</legend>
+    <p class="info">Usa el mismo número de ítem que en el orden del día.</p>
+
+    <table id="tablaTemas">
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Tema</th>
+          <th>Desarrollo (con dictado)</th>
+          <th>Decisión / Conclusión (con dictado)</th>
+          <th>Documentos referenciados</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filas temas -->
+      </tbody>
+    </table>
+    <button type="button" class="btn-secundario" onclick="agregarTema()">+ Agregar tema</button>
+  </fieldset>
+
+  <!-- 6. Compromisos -->
+  <fieldset>
+    <legend>6. Compromisos</legend>
+
+    <table id="tablaCompromisos">
+      <thead>
+        <tr>
+          <th>N°</th>
+          <th>Descripción del compromiso (con dictado)</th>
+          <th>Responsable</th>
+          <th>Área</th>
+          <th>Fecha compromiso</th>
+          <th>Prioridad</th>
+          <th>Estado</th>
+          <th>Observaciones</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- filas compromisos -->
+      </tbody>
+    </table>
+    <button type="button" class="btn-secundario" onclick="agregarCompromiso()">+ Agregar compromiso</button>
+  </fieldset>
+
+  <!-- 7. Cierre -->
+  <fieldset>
+    <legend>7. Cierre del comité</legend>
+
+    <label>Resumen general del comité</label>
+    <div class="fila-flex">
+      <div class="col-50">
+        <textarea id="resumen_general" name="resumen_general"></textarea>
+      </div>
+      <div class="col-50">
+        <button type="button" class="btn-dictado" onclick="startDictado('resumen_general')">🎙 Dictar resumen</button>
+      </div>
+    </div>
+
+    <label>Riesgos / alertas relevantes</label>
+    <div class="fila-flex">
+      <div class="col-50">
+        <textarea id="riesgos_alertas" name="riesgos_alertas"></textarea>
+      </div>
+      <div class="col-50">
+        <button type="button" class="btn-dictado" onclick="startDictado('riesgos_alertas')">🎙 Dictar riesgos</button>
+      </div>
+    </div>
+
+    <div class="fila-flex">
+      <div class="col-33">
+        <label>Fecha próxima reunión</label>
+        <input type="date" name="proxima_fecha">
+      </div>
+      <div class="col-33">
+        <label>Hora próxima reunión</label>
+        <input type="time" name="proxima_hora">
+      </div>
+    </div>
+  </fieldset>
+
+  <div class="seccion-botones">
+    <button type="button" class="btn-secundario" onclick="guardarLocal()">Guardar en este navegador</button>
+    <button type="submit" class="btn-primario">Generar JSON (para enviar/guardar)</button>
+  </div>
+
+</form>
+
+<pre id="salidaJson" class="info"></pre>
+
+<script>
+  // ==== RECONOCIMIENTO DE VOZ (Web Speech API) ====
+  function startDictado(idCampo) {
+    const campo = document.getElementById(idCampo);
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert("Reconocimiento de voz no soportado en este navegador. Usa Chrome o Edge actual.");
+      return;
+    }
+    const recognition = new SpeechRecognition();
+    recognition.lang = "es-CO";
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+
+    recognition.onresult = (event) => {
+      const texto = event.results[0][0].transcript;
+      campo.value = (campo.value ? campo.value + " " : "") + texto;
+    };
+    recognition.onerror = (event) => {
+      console.error("Error reconocimiento:", event.error);
+    };
+    recognition.start();
+  }
+
+  // ==== MANEJO DINÁMICO DE TABLAS ====
+
+  function agregarAsistente() {
+    const tbody = document.querySelector("#tablaAsistentes tbody");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="text" name="asistente_nombre"></td>
+      <td><input type="text" name="asistente_empresa"></td>
+      <td><input type="text" name="asistente_cargo"></td>
+      <td><input type="email" name="asistente_correo"></td>
+      <td>
+        <select name="asistente_rol">
+          <option value="asistente">Asistente</option>
+          <option value="invitado">Invitado</option>
+          <option value="expositor">Expositor</option>
+        </select>
+      </td>
+      <td style="text-align:center;">
+        <input type="checkbox" name="asistente_asistio" checked>
+      </td>
+      <td><button type="button" onclick="this.closest('tr').remove()">🗑</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function agregarPuntoOrden() {
+    const tbody = document.querySelector("#tablaOrdenDia tbody");
+    const index = tbody.children.length + 1;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="number" name="orden_numero" value="${index}" min="1"></td>
+      <td><input type="text" name="orden_tema"></td>
+      <td><button type="button" onclick="this.closest('tr').remove()">🗑</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function agregarTema() {
+    const tbody = document.querySelector("#tablaTemas tbody");
+    const index = tbody.children.length + 1;
+    const numId = "tema_numero_" + index;
+    const desarrolloId = "tema_desarrollo_" + index;
+    const decisionId = "tema_decision_" + index;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="number" id="${numId}" name="tema_numero" value="${index}" min="1"></td>
+      <td><input type="text" name="tema_titulo"></td>
+      <td>
+        <textarea id="${desarrolloId}" name="tema_desarrollo"></textarea>
+        <button type="button" class="btn-dictado" onclick="startDictado('${desarrolloId}')">🎙</button>
+      </td>
+      <td>
+        <textarea id="${decisionId}" name="tema_decision"></textarea>
+        <button type="button" class="btn-dictado" onclick="startDictado('${decisionId}')">🎙</button>
+      </td>
+      <td><input type="text" name="tema_documentos"></td>
+      <td><button type="button" onclick="this.closest('tr').remove()">🗑</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function agregarCompromiso() {
+    const tbody = document.querySelector("#tablaCompromisos tbody");
+    const index = tbody.children.length + 1;
+    const descId = "comp_desc_" + index;
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="number" name="comp_numero" value="${index}" min="1"></td>
+      <td>
+        <textarea id="${descId}" name="comp_descripcion"></textarea>
+        <button type="button" class="btn-dictado" onclick="startDictado('${descId}')">🎙</button>
+      </td>
+      <td><input type="text" name="comp_responsable"></td>
+      <td><input type="text" name="comp_area" placeholder="Contratista, Interventoría, Dirección, etc."></td>
+      <td><input type="date" name="comp_fecha"></td>
+      <td>
+        <select name="comp_prioridad">
+          <option value="alta">Alta</option>
+          <option value="media">Media</option>
+          <option value="baja">Baja</option>
+        </select>
+      </td>
+      <td>
+        <select name="comp_estado">
+          <option value="pendiente">Pendiente</option>
+          <option value="en_ejecucion">En ejecución</option>
+          <option value="cumplido">Cumplido</option>
+          <option value="vencido">Vencido</option>
+          <option value="cancelado">Cancelado</option>
+        </select>
+      </td>
+      <td><input type="text" name="comp_observaciones"></td>
+      <td><button type="button" onclick="this.closest('tr').remove()">🗑</button></td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  // Agregar filas mínimas al cargar
+  window.addEventListener("load", () => {
+    agregarAsistente();
+    agregarPuntoOrden();
+    agregarTema();
+    agregarCompromiso();
+    cargarLocal();
+  });
+
+  // ==== GUARDAR / CARGAR EN LOCALSTORAGE ====
+
+  function recogerDatosFormulario() {
+    const form = document.getElementById("formComite");
+    const data = {};
+
+    // Campos simples
+    const camposSimples = [
+      "nombre_obra","codigo_obra","numero_acta","tipo_comite","fecha",
+      "hora_inicio","hora_fin","lugar","contrato_principal","objeto_contrato",
+      "tipo_contrato","fecha_inicio_contrato","fecha_fin_contrato","interventor",
+      "contratista","objetivo","resumen_general","riesgos_alertas",
+      "proxima_fecha","proxima_hora"
+    ];
+    camposSimples.forEach(name => {
+      const el = form.elements[name];
+      if (el) data[name] = el.value || "";
+    });
+
+    // Asistentes
+    data.asistentes = [];
+    document.querySelectorAll("#tablaAsistentes tbody tr").forEach(tr => {
+      const fila = {
+        nombre: tr.querySelector('input[name="asistente_nombre"]').value || "",
+        empresa: tr.querySelector('input[name="asistente_empresa"]').value || "",
+        cargo: tr.querySelector('input[name="asistente_cargo"]').value || "",
+        correo: tr.querySelector('input[name="asistente_correo"]').value || "",
+        rol: tr.querySelector('select[name="asistente_rol"]').value || "",
+        asistio: tr.querySelector('input[name="asistente_asistio"]').checked
+      };
+      data.asistentes.push(fila);
+    });
+
+    // Orden del día
+    data.orden_dia = [];
+    document.querySelectorAll("#tablaOrdenDia tbody tr").forEach(tr => {
+      const fila = {
+        numero: tr.querySelector('input[name="orden_numero"]').value || "",
+        tema: tr.querySelector('input[name="orden_tema"]').value || ""
+      };
+      data.orden_dia.push(fila);
+    });
+
+    // Temas
+    data.temas = [];
+    document.querySelectorAll("#tablaTemas tbody tr").forEach(tr => {
+      const fila = {
+        numero: tr.querySelector('input[name="tema_numero"]').value || "",
+        titulo: tr.querySelector('input[name="tema_titulo"]').value || "",
+        desarrollo: tr.querySelector('textarea[name="tema_desarrollo"]').value || "",
+        decision: tr.querySelector('textarea[name="tema_decision"]').value || "",
+        documentos: tr.querySelector('input[name="tema_documentos"]').value || ""
+      };
+      data.temas.push(fila);
+    });
+
+    // Compromisos
+    data.compromisos = [];
+    document.querySelectorAll("#tablaCompromisos tbody tr").forEach(tr => {
+      const fila = {
+        numero: tr.querySelector('input[name="comp_numero"]').value || "",
+        descripcion: tr.querySelector('textarea[name="comp_descripcion"]').value || "",
+        responsable: tr.querySelector('input[name="comp_responsable"]').value || "",
+        area: tr.querySelector('input[name="comp_area"]').value || "",
+        fecha: tr.querySelector('input[name="comp_fecha"]').value || "",
+        prioridad: tr.querySelector('select[name="comp_prioridad"]').value || "",
+        estado: tr.querySelector('select[name="comp_estado"]').value || "",
+        observaciones: tr.querySelector('input[name="comp_observaciones"]').value || ""
+      };
+      data.compromisos.push(fila);
+    });
+
+    return data;
+  }
+
+  function guardarLocal() {
+    const data = recogerDatosFormulario();
+    localStorage.setItem("comite_obra_actual", JSON.stringify(data));
+    alert("Datos guardados en este navegador.");
+  }
+
+  function cargarLocal() {
+    const raw = localStorage.getItem("comite_obra_actual");
+    if (!raw) return;
+    let data;
+    try { data = JSON.parse(raw); } catch (e) { return; }
+
+    const form = document.getElementById("formComite");
+
+    // Campos simples
+    Object.keys(data).forEach(k => {
+      if (["asistentes","orden_dia","temas","compromisos"].includes(k)) return;
+      const el = form.elements[k];
+      if (el) el.value = data[k];
+    });
+
+    // Limpiar tablas y recrear
+    document.querySelector("#tablaAsistentes tbody").innerHTML = "";
+    document.querySelector("#tablaOrdenDia tbody").innerHTML = "";
+    document.querySelector("#tablaTemas tbody").innerHTML = "";
+    document.querySelector("#tablaCompromisos tbody").innerHTML = "";
+
+    if (Array.isArray(data.asistentes)) {
+      data.asistentes.forEach(a => {
+        agregarAsistente();
+        const tr = document.querySelector("#tablaAsistentes tbody tr:last-child");
+        tr.querySelector('input[name="asistente_nombre"]').value = a.nombre || "";
+        tr.querySelector('input[name="asistente_empresa"]').value = a.empresa || "";
+        tr.querySelector('input[name="asistente_cargo"]').value = a.cargo || "";
+        tr.querySelector('input[name="asistente_correo"]').value = a.correo || "";
+        tr.querySelector('select[name="asistente_rol"]').value = a.rol || "asistente";
+        tr.querySelector('input[name="asistente_asistio"]').checked = !!a.asistio;
+      });
+    }
+
+    if (Array.isArray(data.orden_dia)) {
+      data.orden_dia.forEach(o => {
+        agregarPuntoOrden();
+        const tr = document.querySelector("#tablaOrdenDia tbody tr:last-child");
+        tr.querySelector('input[name="orden_numero"]').value = o.numero || "";
+        tr.querySelector('input[name="orden_tema"]').value = o.tema || "";
+      });
+    }
+
+    if (Array.isArray(data.temas)) {
+      data.temas.forEach(t => {
+        agregarTema();
+        const tr = document.querySelector("#tablaTemas tbody tr:last-child");
+        tr.querySelector('input[name="tema_numero"]').value = t.numero || "";
+        tr.querySelector('input[name="tema_titulo"]').value = t.titulo || "";
+        tr.querySelector('textarea[name="tema_desarrollo"]').value = t.desarrollo || "";
+        tr.querySelector('textarea[name="tema_decision"]').value = t.decision || "";
+        tr.querySelector('input[name="tema_documentos"]').value = t.documentos || "";
+      });
+    }
+
+    if (Array.isArray(data.compromisos)) {
+      data.compromisos.forEach(c => {
+        agregarCompromiso();
+        const tr = document.querySelector("#tablaCompromisos tbody tr:last-child");
+        tr.querySelector('input[name="comp_numero"]').value = c.numero || "";
+        tr.querySelector('textarea[name="comp_descripcion"]').value = c.descripcion || "";
+        tr.querySelector('input[name="comp_responsable"]').value = c.responsable || "";
+        tr.querySelector('input[name="comp_area"]').value = c.area || "";
+        tr.querySelector('input[name="comp_fecha"]').value = c.fecha || "";
+        tr.querySelector('select[name="comp_prioridad"]').value = c.prioridad || "media";
+        tr.querySelector('select[name="comp_estado"]').value = c.estado || "pendiente";
+        tr.querySelector('input[name="comp_observaciones"]').value = c.observaciones || "";
+      });
+    }
+  }
+
+  // Mostrar JSON al enviar (para integrar con backend)
+  document.getElementById("formComite").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const data = recogerDatosFormulario();
+    document.getElementById("salidaJson").textContent = JSON.stringify(data, null, 2);
+    alert("JSON generado abajo. En un backend real, aquí lo enviarías por POST.");
+  });
+</script>
+
+</body>
+</html>
